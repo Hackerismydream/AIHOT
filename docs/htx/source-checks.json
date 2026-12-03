@@ -1,0 +1,522 @@
+{
+  "checkedAt": "2026-12-03",
+  "method": "Xunwu SSH curl -L -s -m 12/15 with final status; direct unless proxy table says otherwise",
+  "checks": [
+    {
+      "name": "OpenAI News",
+      "url": "https://openai.com/news/rss.xml",
+      "result": "200 https://openai.com/news/rss.xml",
+      "bytes": 877759,
+      "exit": 0
+    },
+    {
+      "name": "Anthropic News",
+      "url": "https://www.anthropic.com/news",
+      "result": "200 https://www.anthropic.com/news",
+      "bytes": 343471,
+      "exit": 0
+    },
+    {
+      "name": "Gemini",
+      "url": "https://blog.google/products/gemini/rss/",
+      "result": "000 https://blog.google/products/gemini/rss/",
+      "bytes": 0,
+      "exit": 35
+    },
+    {
+      "name": "DeepMind",
+      "url": "https://deepmind.google/blog/rss.xml",
+      "result": "000 https://deepmind.google/blog/rss.xml",
+      "bytes": 0,
+      "exit": 28
+    },
+    {
+      "name": "Meta AI",
+      "url": "https://ai.meta.com/blog/",
+      "result": "000 https://ai.meta.com/blog/",
+      "bytes": 0,
+      "exit": 28
+    },
+    {
+      "name": "Mistral",
+      "url": "https://mistral.ai/news/rss",
+      "result": "000 https://mistral.ai/news/rss",
+      "bytes": 0,
+      "exit": 28
+    },
+    {
+      "name": "DeepSeek",
+      "url": "https://api-docs.deepseek.com/news/",
+      "result": "404 https://api-docs.deepseek.com/news/",
+      "bytes": 13531,
+      "exit": 0
+    },
+    {
+      "name": "Qwen",
+      "url": "https://qwenlm.github.io/blog/",
+      "result": "200 https://qwenlm.github.io/blog/",
+      "bytes": 13828,
+      "exit": 0
+    },
+    {
+      "name": "智谱",
+      "url": "https://z.ai/blog",
+      "result": "404 https://z.ai/blog",
+      "bytes": 153,
+      "exit": 0
+    },
+    {
+      "name": "Kimi",
+      "url": "https://www.kimi.com/blog",
+      "result": "200 https://www.kimi.com/blog/",
+      "bytes": 296588,
+      "exit": 0
+    },
+    {
+      "name": "MiniMax",
+      "url": "https://www.minimax.io/news",
+      "result": "200 https://www.minimax.io/news",
+      "bytes": 76531,
+      "exit": 0
+    },
+    {
+      "name": "Seed",
+      "url": "https://seed.bytedance.com/zh/blog",
+      "result": "200 https://seed.bytedance.com/zh/blog",
+      "bytes": 11023,
+      "exit": 0
+    },
+    {
+      "name": "Claude Code",
+      "url": "https://code.claude.com/docs/en/changelog",
+      "result": "200 https://code.claude.com/docs/en/changelog",
+      "bytes": 5354083,
+      "exit": 0
+    },
+    {
+      "name": "Codex",
+      "url": "https://developers.openai.com/codex/changelog",
+      "result": "403 https://developers.openai.com/codex/changelog",
+      "bytes": 59,
+      "exit": 0
+    },
+    {
+      "name": "Cursor",
+      "url": "https://cursor.com/changelog",
+      "result": "200 https://cursor.com/changelog",
+      "bytes": 134812,
+      "exit": 0
+    },
+    {
+      "name": "Copilot",
+      "url": "https://github.blog/changelog/label/copilot/feed/",
+      "result": "200 https://blog.github.com/changelog/feed/",
+      "bytes": 39146,
+      "exit": 0
+    },
+    {
+      "name": "MCP",
+      "url": "https://blog.modelcontextprotocol.io/rss/",
+      "result": "404 https://blog.modelcontextprotocol.io/rss/",
+      "bytes": 16060,
+      "exit": 0
+    },
+    {
+      "name": "LangChain",
+      "url": "https://blog.langchain.com/rss/",
+      "result": "200 https://www.langchain.com/blog",
+      "bytes": 226232,
+      "exit": 0
+    },
+    {
+      "name": "LlamaIndex",
+      "url": "https://www.llamaindex.ai/blog/rss.xml",
+      "result": "404 https://www.llamaindex.ai/blog/rss.xml",
+      "bytes": 79,
+      "exit": 0
+    },
+    {
+      "name": "Hacker News AI",
+      "url": "https://hnrss.org/newest?q=AI+OR+LLM+OR+agent",
+      "result": "200 https://hnrss.org/newest?q=AI+OR+LLM+OR+agent",
+      "bytes": 15576,
+      "exit": 0
+    },
+    {
+      "name": "机器之心",
+      "url": "https://www.jiqizhixin.com/rss",
+      "result": "200 https://www.jiqizhixin.com/data-service",
+      "bytes": 3375,
+      "exit": 0
+    },
+    {
+      "name": "量子位",
+      "url": "https://www.qbitai.com/feed",
+      "result": "403 https://www.qbitai.com/feed",
+      "bytes": 0,
+      "exit": 0
+    },
+    {
+      "name": "新智元",
+      "url": "https://www.51cto.com/ai/",
+      "result": "200 https://www.51cto.com/ai/",
+      "bytes": 199618,
+      "exit": 0
+    },
+    {
+      "name": "Hugging Face",
+      "url": "https://huggingface.co/blog/feed.xml",
+      "result": "000 https://huggingface.co/blog/feed.xml",
+      "bytes": 0,
+      "exit": 28
+    },
+    {
+      "name": "Google Research",
+      "url": "https://research.google/blog/rss/",
+      "result": "200 https://research.google/blog/rss/",
+      "bytes": 78465,
+      "exit": 0
+    },
+    {
+      "name": "Microsoft Research",
+      "url": "https://www.microsoft.com/en-us/research/feed/",
+      "result": "200 https://www.microsoft.com/en-us/research/feed/",
+      "bytes": 393327,
+      "exit": 0
+    },
+    {
+      "name": "NVIDIA",
+      "url": "https://blogs.nvidia.com/feed/",
+      "result": "200 https://blogs.nvidia.com/feed/",
+      "bytes": 245110,
+      "exit": 0
+    },
+    {
+      "name": "AWS ML",
+      "url": "https://aws.amazon.com/blogs/machine-learning/feed/",
+      "result": "200 https://aws.amazon.com/blogs/machine-learning/feed/",
+      "bytes": 584796,
+      "exit": 0
+    },
+    {
+      "name": "Google Developers",
+      "url": "https://developers.googleblog.com/feeds/posts/default",
+      "result": "000 https://developers.googleblog.com/feeds/posts/default",
+      "bytes": 0,
+      "exit": 28
+    },
+    {
+      "name": "GitHub AI",
+      "url": "https://github.blog/ai-and-ml/feed/",
+      "result": "200 https://blog.github.com/feed/",
+      "bytes": 194332,
+      "exit": 0
+    },
+    {
+      "name": "Simon Willison",
+      "url": "https://simonwillison.net/atom/everything/",
+      "result": "200 https://simonwillison.net/atom/everything/",
+      "bytes": 107178,
+      "exit": 0
+    },
+    {
+      "name": "The Decoder",
+      "url": "https://the-decoder.com/feed/",
+      "result": "200 https://the-decoder.com/feed/",
+      "bytes": 21971,
+      "exit": 0
+    },
+    {
+      "name": "Latent Space",
+      "url": "https://www.latent.space/feed",
+      "result": "200 https://latent.space/feed",
+      "bytes": 943645,
+      "exit": 0
+    },
+    {
+      "name": "InfoQ AI",
+      "url": "https://www.infoq.cn/feed",
+      "result": "451 https://www.infoq.cn/feed",
+      "bytes": 0,
+      "exit": 0
+    },
+    {
+      "name": "GitHub",
+      "url": "https://github.com",
+      "result": "200 https://github.com/",
+      "bytes": 538014,
+      "exit": 0
+    },
+    {
+      "name": "X",
+      "url": "https://x.com",
+      "result": "",
+      "bytes": 0,
+      "exit": 255
+    },
+    {
+      "name": "DeepSeek Updates",
+      "url": "https://api-docs.deepseek.com/updates",
+      "result": "200 https://api-docs.deepseek.com/updates/",
+      "bytes": 57661,
+      "exit": 0
+    },
+    {
+      "name": "Qwen feed",
+      "url": "https://qwenlm.github.io/index.xml",
+      "result": "404 https://qwenlm.github.io/index.xml",
+      "bytes": 7582,
+      "exit": 0
+    },
+    {
+      "name": "智谱文档",
+      "url": "https://docs.bigmodel.cn/cn/guide/start/changelog",
+      "result": "404 https://docs.bigmodel.cn/cn/guide/start/changelog",
+      "bytes": 140727,
+      "exit": 0
+    },
+    {
+      "name": "MCP feed",
+      "url": "https://blog.modelcontextprotocol.io/feed.xml",
+      "result": "404 https://blog.modelcontextprotocol.io/feed.xml",
+      "bytes": 16060,
+      "exit": 0
+    },
+    {
+      "name": "LangChain blog",
+      "url": "https://www.langchain.com/blog",
+      "result": "200 https://www.langchain.com/blog",
+      "bytes": 226232,
+      "exit": 0
+    },
+    {
+      "name": "LlamaIndex blog",
+      "url": "https://www.llamaindex.ai/blog",
+      "result": "200 https://www.llamaindex.ai/blog",
+      "bytes": 931163,
+      "exit": 0
+    },
+    {
+      "name": "量子位",
+      "url": "https://www.qbitai.com/",
+      "result": "403 https://www.qbitai.com/",
+      "bytes": 0,
+      "exit": 0
+    },
+    {
+      "name": "机器之心",
+      "url": "https://www.jiqizhixin.com/",
+      "result": "200 https://www.jiqizhixin.com/",
+      "bytes": 3375,
+      "exit": 0
+    },
+    {
+      "name": "腾讯技术",
+      "url": "https://cloud.tencent.com/developer/column/1917",
+      "result": "200 https://cloud.tencent.com/developer/column/1917",
+      "bytes": 989,
+      "exit": 0
+    },
+    {
+      "name": "阿里云开发者",
+      "url": "https://developer.aliyun.com/",
+      "result": "200 https://developer.aliyun.com/",
+      "bytes": 197154,
+      "exit": 0
+    },
+    {
+      "name": "Microsoft devblogs",
+      "url": "https://devblogs.microsoft.com/semantic-kernel/feed/",
+      "result": "200 https://devblogs.microsoft.com/agent-framework/feed/",
+      "bytes": 203651,
+      "exit": 0
+    },
+    {
+      "name": "Microsoft dotnet",
+      "url": "https://devblogs.microsoft.com/dotnet/feed/",
+      "result": "200 https://devblogs.microsoft.com/dotnet/feed/",
+      "bytes": 200595,
+      "exit": 0
+    },
+    {
+      "name": "Azure AI",
+      "url": "https://techcommunity.microsoft.com/t5/s/gxcuf89792/rss/board?board.id=AI-AzureAI-Blog",
+      "result": "200 https://techcommunity.microsoft.com/t5/s/gxcuf89792/rss/board?board.id=AI-AzureAI-Blog",
+      "bytes": 494,
+      "exit": 0
+    },
+    {
+      "name": "Ollama",
+      "url": "https://ollama.com/blog",
+      "result": "200 https://ollama.com/blog",
+      "bytes": 49721,
+      "exit": 0
+    },
+    {
+      "name": "vLLM",
+      "url": "https://blog.vllm.ai/feed.xml",
+      "result": "404 https://vllm.ai/feed.xml",
+      "bytes": 29511,
+      "exit": 0
+    },
+    {
+      "name": "Anthropic engineering",
+      "url": "https://www.anthropic.com/engineering",
+      "result": "200 https://www.anthropic.com/engineering",
+      "bytes": 347370,
+      "exit": 0
+    },
+    {
+      "name": "OpenAI developers",
+      "url": "https://developers.openai.com/blog",
+      "result": "403 https://developers.openai.com/blog",
+      "bytes": 59,
+      "exit": 0
+    },
+    {
+      "name": "Mistral news",
+      "url": "https://mistral.ai/news",
+      "result": "000 https://mistral.ai/news",
+      "bytes": 0,
+      "exit": 28
+    },
+    {
+      "name": "Qwen official",
+      "url": "https://qwen.ai/blog",
+      "result": "200 https://qwen.ai/blog",
+      "bytes": 88880,
+      "exit": 0
+    },
+    {
+      "name": "Seed blog",
+      "url": "https://seed.bytedance.com/en/blog",
+      "result": "",
+      "bytes": 0,
+      "exit": 255
+    },
+    {
+      "name": "MCP Blog",
+      "url": "https://blog.modelcontextprotocol.io/",
+      "result": "200 https://blog.modelcontextprotocol.io/",
+      "bytes": 35141,
+      "exit": 0
+    },
+    {
+      "name": "Qwen Research",
+      "url": "https://qwen.ai/research",
+      "result": "200 https://qwen.ai/research",
+      "bytes": 88880,
+      "exit": 0
+    },
+    {
+      "name": "MiniMax Blog",
+      "url": "https://www.minimax.io/blog",
+      "result": "200 https://www.minimax.io/blog",
+      "bytes": 133530,
+      "exit": 0
+    },
+    {
+      "name": "智谱更新",
+      "url": "https://docs.bigmodel.cn/cn/updates",
+      "result": "404 https://docs.bigmodel.cn/cn/updates",
+      "bytes": 132538,
+      "exit": 0
+    },
+    {
+      "name": "智谱新闻",
+      "url": "https://www.zhipuai.cn/news",
+      "result": "200 https://www.zhipuai.cn/news",
+      "bytes": 823246,
+      "exit": 0
+    },
+    {
+      "name": "Seed News",
+      "url": "https://seed.bytedance.com/zh/blog",
+      "result": "200 https://seed.bytedance.com/zh/blog",
+      "bytes": 11023,
+      "exit": 0
+    },
+    {
+      "name": "雷峰网 AI",
+      "url": "https://www.leiphone.com/category/ai",
+      "result": "200 https://www.leiphone.com/category/ai",
+      "bytes": 76792,
+      "exit": 0
+    },
+    {
+      "name": "雷峰网 RSS",
+      "url": "https://www.leiphone.com/feed",
+      "result": "200 https://www.leiphone.com/feed",
+      "bytes": 743934,
+      "exit": 0
+    },
+    {
+      "name": "智东西",
+      "url": "https://zhidx.com/",
+      "result": "200 https://zhidx.com/",
+      "bytes": 57661,
+      "exit": 0
+    },
+    {
+      "name": "InfoQ AI 首页",
+      "url": "https://www.infoq.cn/topic/AI",
+      "result": "451 https://www.infoq.cn/topic/AI",
+      "bytes": 0,
+      "exit": 0
+    },
+    {
+      "name": "MCP Atom",
+      "url": "https://blog.modelcontextprotocol.io/index.xml",
+      "result": "200 https://blog.modelcontextprotocol.io/index.xml",
+      "bytes": 574355,
+      "exit": 0
+    },
+    {
+      "name": "Hacker News LLM",
+      "url": "https://hnrss.org/newest?q=LLM",
+      "result": "200 https://hnrss.org/newest?q=LLM",
+      "bytes": 18742,
+      "exit": 0
+    },
+    {
+      "name": "Hacker News Agent",
+      "url": "https://hnrss.org/newest?q=agent",
+      "result": "200 https://hnrss.org/newest?q=agent",
+      "bytes": 20548,
+      "exit": 0
+    },
+    {
+      "name": "X direct",
+      "url": "https://x.com",
+      "result": "000 https://x.com/",
+      "bytes": 0,
+      "exit": 28
+    },
+    {
+      "name": "Codex releases",
+      "url": "https://github.com/openai/codex/releases.atom",
+      "result": "200 https://github.com/openai/codex/releases.atom",
+      "bytes": 6043,
+      "exit": 0
+    },
+    {
+      "name": "Claude Code releases",
+      "url": "https://github.com/anthropics/claude-code/releases.atom",
+      "result": "200 https://github.com/anthropics/claude-code/releases.atom",
+      "bytes": 359685,
+      "exit": 0
+    },
+    {
+      "name": "Codex stable release API candidate",
+      "url": "https://api.github.com/repos/openai/codex/releases?per_page=100",
+      "result": "504",
+      "exit": 0
+    },
+    {
+      "name": "Claude Code Markdown",
+      "url": "https://code.claude.com/docs/en/changelog.md",
+      "result": "200",
+      "exit": 0
+    }
+  ]
+}

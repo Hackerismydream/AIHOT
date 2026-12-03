@@ -1,14 +1,14 @@
 {
-  "$comment": "示范信源：首次启动时导入（scripts/seed.ts），已存在的不会被覆盖。之后在后台“信源”里新建、修改和暂停。字段说明见 docs/customize.md。",
+  "$comment": "黄同学站信源：Xunwu 直连与条目解析实测见 docs/htx/sources.md；首次导入每源最多四条；不启用 X、代理和付费采集。",
   "sources": [
     {
-      "id": "rss-openai-news",
+      "id": "htx-openai-news",
       "name": "OpenAI News",
       "kind": "rss",
       "config": {
         "feedUrl": "https://openai.com/news/rss.xml",
         "_aihot": {
-          "initialBackfillLimit": 8
+          "initialBackfillLimit": 4
         }
       },
       "tier": "T1",
@@ -22,17 +22,23 @@
       "syndicate_fulltext": false
     },
     {
-      "id": "rss-google-deepmind",
-      "name": "Google DeepMind",
-      "kind": "rss",
+      "id": "htx-anthropic-news",
+      "name": "Anthropic News",
+      "kind": "web_list",
       "config": {
-        "feedUrl": "https://deepmind.google/blog/rss.xml",
+        "url": "https://www.anthropic.com/news",
+        "parseMode": "html",
+        "itemSelector": "a[href^=\"/news/\"]:has(h3), a[class*=title-link]",
+        "titleSelector": "h3, span",
+        "detail": {
+          "maxFetches": 4
+        },
         "_aihot": {
-          "initialBackfillLimit": 8
+          "initialBackfillLimit": 4
         }
       },
       "tier": "T1",
-      "owner_entity_id": "google",
+      "owner_entity_id": "anthropic",
       "participation_mode": "editorial",
       "interval_minutes": 120,
       "tags": [
@@ -42,55 +48,232 @@
       "syndicate_fulltext": false
     },
     {
-      "id": "rss-google-research",
-      "name": "Google Research",
-      "kind": "rss",
+      "id": "htx-anthropic-engineering",
+      "name": "Anthropic Engineering",
+      "kind": "web_list",
       "config": {
-        "feedUrl": "https://research.google/blog/rss/",
+        "url": "https://www.anthropic.com/engineering",
+        "parseMode": "html",
+        "itemSelector": "a[href^=\"/research/\"]",
+        "titleSelector": "a",
+        "detail": {
+          "maxFetches": 4
+        },
         "_aihot": {
-          "initialBackfillLimit": 8
+          "initialBackfillLimit": 4
         }
       },
       "tier": "T1",
-      "owner_entity_id": "google",
+      "owner_entity_id": "anthropic",
       "participation_mode": "editorial",
       "interval_minutes": 120,
       "tags": [
-        "官方",
-        "研究"
+        "官方"
       ],
       "site_fulltext": false,
       "syndicate_fulltext": false
     },
     {
-      "id": "rss-hugging-face",
-      "name": "Hugging Face Blog",
-      "kind": "rss",
+      "id": "htx-deepseek",
+      "name": "DeepSeek API 更新",
+      "kind": "web_list",
       "config": {
-        "feedUrl": "https://huggingface.co/blog/feed.xml",
+        "url": "https://api-docs.deepseek.com/updates/",
+        "parseMode": "docusaurus_changelog",
+        "preserveUrlFragment": true,
         "_aihot": {
-          "initialBackfillLimit": 8
+          "initialBackfillLimit": 4
         }
       },
       "tier": "T1",
-      "owner_entity_id": "hugging-face",
+      "owner_entity_id": "deepseek",
       "participation_mode": "editorial",
       "interval_minutes": 120,
       "tags": [
-        "官方",
-        "开源"
+        "官方"
       ],
       "site_fulltext": false,
       "syndicate_fulltext": false
     },
     {
-      "id": "rss-microsoft-research",
+      "id": "htx-minimax",
+      "name": "MiniMax Blog",
+      "kind": "web_list",
+      "config": {
+        "url": "https://www.minimax.io/blog",
+        "parseMode": "html",
+        "itemSelector": "a[class*=BlogList_card]",
+        "titleSelector": "h2",
+        "detail": {
+          "maxFetches": 4
+        },
+        "publishedAtSelector": "time",
+        "_aihot": {
+          "initialBackfillLimit": 4
+        }
+      },
+      "tier": "T1",
+      "owner_entity_id": "minimax",
+      "participation_mode": "editorial",
+      "interval_minutes": 120,
+      "tags": [
+        "官方"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "htx-cursor",
+      "name": "Cursor 更新日志",
+      "kind": "web_list",
+      "config": {
+        "url": "https://cursor.com/changelog",
+        "parseMode": "html",
+        "itemSelector": "header:has(h1 a[href^=\"/changelog/\"])",
+        "titleSelector": "h1 a",
+        "detail": {
+          "maxFetches": 4
+        },
+        "linkSelector": "h1 a",
+        "publishedAtSelector": "time",
+        "_aihot": {
+          "initialBackfillLimit": 4
+        }
+      },
+      "tier": "T1",
+      "owner_entity_id": "cursor",
+      "participation_mode": "editorial",
+      "interval_minutes": 120,
+      "tags": [
+        "官方"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "htx-langchain",
+      "name": "LangChain Blog",
+      "kind": "web_list",
+      "config": {
+        "url": "https://www.langchain.com/blog",
+        "parseMode": "html",
+        "itemSelector": ".blog-item",
+        "titleSelector": "h2",
+        "detail": {
+          "maxFetches": 4
+        },
+        "linkSelector": "a[href^=\"/blog/\"]",
+        "publishedAtSelector": ".date-color",
+        "_aihot": {
+          "initialBackfillLimit": 4
+        }
+      },
+      "tier": "T1",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 120,
+      "tags": [
+        "官方"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "htx-llamaindex",
+      "name": "LlamaIndex Blog",
+      "kind": "web_list",
+      "config": {
+        "url": "https://www.llamaindex.ai/blog",
+        "parseMode": "html",
+        "itemSelector": ".bpost",
+        "titleSelector": ".bpost__title",
+        "detail": {
+          "maxFetches": 4
+        },
+        "linkSelector": "a[href^=\"/blog/\"]",
+        "publishedAtSelector": "time",
+        "_aihot": {
+          "initialBackfillLimit": 4
+        }
+      },
+      "tier": "T1",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 120,
+      "tags": [
+        "官方"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "htx-copilot",
+      "name": "GitHub 更新日志（含 Copilot）",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://github.blog/changelog/label/copilot/feed/",
+        "_aihot": {
+          "initialBackfillLimit": 4
+        }
+      },
+      "tier": "T1",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 120,
+      "tags": [
+        "官方"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "htx-mcp",
+      "name": "MCP 官方博客",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://blog.modelcontextprotocol.io/index.xml",
+        "_aihot": {
+          "initialBackfillLimit": 4
+        }
+      },
+      "tier": "T1",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 120,
+      "tags": [
+        "官方"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "htx-hacker-news-ai",
+      "name": "Hacker News · AI / LLM / Agent",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://hnrss.org/newest?q=AI+OR+LLM+OR+agent",
+        "_aihot": {
+          "initialBackfillLimit": 4
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 120,
+      "tags": [
+        "媒体"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "htx-microsoft-research",
       "name": "Microsoft Research",
       "kind": "rss",
       "config": {
         "feedUrl": "https://www.microsoft.com/en-us/research/feed/",
         "_aihot": {
-          "initialBackfillLimit": 8
+          "initialBackfillLimit": 4
         }
       },
       "tier": "T1",
@@ -98,20 +281,39 @@
       "participation_mode": "editorial",
       "interval_minutes": 120,
       "tags": [
-        "官方",
-        "研究"
+        "官方"
       ],
       "site_fulltext": false,
       "syndicate_fulltext": false
     },
     {
-      "id": "rss-nvidia-blog",
-      "name": "NVIDIA Blog",
+      "id": "htx-microsoft-agent",
+      "name": "Microsoft Agent Framework",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://devblogs.microsoft.com/semantic-kernel/feed/",
+        "_aihot": {
+          "initialBackfillLimit": 4
+        }
+      },
+      "tier": "T1",
+      "owner_entity_id": "microsoft",
+      "participation_mode": "editorial",
+      "interval_minutes": 120,
+      "tags": [
+        "官方"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "htx-nvidia",
+      "name": "NVIDIA 开发生态",
       "kind": "rss",
       "config": {
         "feedUrl": "https://blogs.nvidia.com/feed/",
         "_aihot": {
-          "initialBackfillLimit": 8
+          "initialBackfillLimit": 4
         }
       },
       "tier": "T1",
@@ -125,34 +327,13 @@
       "syndicate_fulltext": false
     },
     {
-      "id": "rss-aws-ml",
-      "name": "AWS Machine Learning Blog",
+      "id": "htx-aws-ml",
+      "name": "AWS Machine Learning",
       "kind": "rss",
       "config": {
         "feedUrl": "https://aws.amazon.com/blogs/machine-learning/feed/",
         "_aihot": {
-          "initialBackfillLimit": 8
-        }
-      },
-      "tier": "T1",
-      "owner_entity_id": null,
-      "participation_mode": "editorial",
-      "interval_minutes": 120,
-      "tags": [
-        "官方",
-        "教程"
-      ],
-      "site_fulltext": false,
-      "syndicate_fulltext": false
-    },
-    {
-      "id": "rss-github-ai",
-      "name": "GitHub Blog · AI & ML",
-      "kind": "rss",
-      "config": {
-        "feedUrl": "https://github.blog/ai-and-ml/feed/",
-        "_aihot": {
-          "initialBackfillLimit": 8
+          "initialBackfillLimit": 4
         }
       },
       "tier": "T1",
@@ -166,153 +347,13 @@
       "syndicate_fulltext": false
     },
     {
-      "id": "rss-mistral",
-      "name": "Mistral AI",
-      "kind": "rss",
-      "config": {
-        "feedUrl": "https://mistral.ai/news/rss",
-        "_aihot": {
-          "initialBackfillLimit": 8
-        }
-      },
-      "tier": "T1",
-      "owner_entity_id": null,
-      "participation_mode": "editorial",
-      "interval_minutes": 120,
-      "tags": [
-        "官方"
-      ],
-      "site_fulltext": false,
-      "syndicate_fulltext": false
-    },
-    {
-      "id": "rss-bair",
-      "name": "Berkeley AI Research",
-      "kind": "rss",
-      "config": {
-        "feedUrl": "https://bair.berkeley.edu/blog/feed.xml",
-        "_aihot": {
-          "initialBackfillLimit": 8
-        }
-      },
-      "tier": "T1",
-      "owner_entity_id": null,
-      "participation_mode": "editorial",
-      "interval_minutes": 180,
-      "tags": [
-        "研究"
-      ],
-      "site_fulltext": false,
-      "syndicate_fulltext": false
-    },
-    {
-      "id": "rss-the-verge-ai",
-      "name": "The Verge · AI",
-      "kind": "rss",
-      "config": {
-        "feedUrl": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml",
-        "_aihot": {
-          "initialBackfillLimit": 8
-        }
-      },
-      "tier": "T2",
-      "owner_entity_id": null,
-      "participation_mode": "editorial",
-      "interval_minutes": 60,
-      "tags": [
-        "媒体"
-      ],
-      "site_fulltext": false,
-      "syndicate_fulltext": false
-    },
-    {
-      "id": "rss-techcrunch-ai",
-      "name": "TechCrunch · AI",
-      "kind": "rss",
-      "config": {
-        "feedUrl": "https://techcrunch.com/category/artificial-intelligence/feed/",
-        "_aihot": {
-          "initialBackfillLimit": 8
-        }
-      },
-      "tier": "T2",
-      "owner_entity_id": null,
-      "participation_mode": "editorial",
-      "interval_minutes": 60,
-      "tags": [
-        "媒体"
-      ],
-      "site_fulltext": false,
-      "syndicate_fulltext": false
-    },
-    {
-      "id": "rss-ars-technica-ai",
-      "name": "Ars Technica · AI",
-      "kind": "rss",
-      "config": {
-        "feedUrl": "https://arstechnica.com/ai/feed/",
-        "_aihot": {
-          "initialBackfillLimit": 8
-        }
-      },
-      "tier": "T2",
-      "owner_entity_id": null,
-      "participation_mode": "editorial",
-      "interval_minutes": 60,
-      "tags": [
-        "媒体"
-      ],
-      "site_fulltext": false,
-      "syndicate_fulltext": false
-    },
-    {
-      "id": "rss-mit-tech-review-ai",
-      "name": "MIT Technology Review · AI",
-      "kind": "rss",
-      "config": {
-        "feedUrl": "https://www.technologyreview.com/topic/artificial-intelligence/feed",
-        "_aihot": {
-          "initialBackfillLimit": 8
-        }
-      },
-      "tier": "T2",
-      "owner_entity_id": null,
-      "participation_mode": "editorial",
-      "interval_minutes": 120,
-      "tags": [
-        "媒体"
-      ],
-      "site_fulltext": false,
-      "syndicate_fulltext": false
-    },
-    {
-      "id": "rss-the-decoder",
-      "name": "The Decoder",
-      "kind": "rss",
-      "config": {
-        "feedUrl": "https://the-decoder.com/feed/",
-        "_aihot": {
-          "initialBackfillLimit": 8
-        }
-      },
-      "tier": "T2",
-      "owner_entity_id": null,
-      "participation_mode": "editorial",
-      "interval_minutes": 60,
-      "tags": [
-        "媒体"
-      ],
-      "site_fulltext": false,
-      "syndicate_fulltext": false
-    },
-    {
-      "id": "rss-simon-willison",
+      "id": "htx-simon",
       "name": "Simon Willison",
       "kind": "rss",
       "config": {
         "feedUrl": "https://simonwillison.net/atom/everything/",
         "_aihot": {
-          "initialBackfillLimit": 8
+          "initialBackfillLimit": 4
         }
       },
       "tier": "T2",
@@ -320,48 +361,195 @@
       "participation_mode": "editorial",
       "interval_minutes": 120,
       "tags": [
-        "个人"
+        "媒体"
       ],
       "site_fulltext": false,
       "syndicate_fulltext": false
     },
     {
-      "id": "rss-import-ai",
-      "name": "Import AI",
+      "id": "htx-decoder",
+      "name": "The Decoder",
       "kind": "rss",
       "config": {
-        "feedUrl": "https://importai.substack.com/feed",
+        "feedUrl": "https://the-decoder.com/feed/",
         "_aihot": {
-          "initialBackfillLimit": 8
+          "initialBackfillLimit": 4
         }
       },
       "tier": "T2",
       "owner_entity_id": null,
       "participation_mode": "editorial",
-      "interval_minutes": 180,
+      "interval_minutes": 120,
       "tags": [
-        "个人",
-        "周刊"
+        "媒体"
       ],
       "site_fulltext": false,
       "syndicate_fulltext": false
     },
     {
-      "id": "rss-latent-space",
+      "id": "htx-latent-space",
       "name": "Latent Space",
       "kind": "rss",
       "config": {
         "feedUrl": "https://www.latent.space/feed",
         "_aihot": {
-          "initialBackfillLimit": 8
+          "initialBackfillLimit": 4
         }
       },
       "tier": "T2",
       "owner_entity_id": null,
       "participation_mode": "editorial",
-      "interval_minutes": 180,
+      "interval_minutes": 120,
       "tags": [
-        "个人"
+        "媒体"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "htx-leiphone",
+      "name": "雷峰网",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.leiphone.com/feed",
+        "_aihot": {
+          "initialBackfillLimit": 4
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 120,
+      "tags": [
+        "媒体"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "htx-51cto-ai",
+      "name": "51CTO · AI",
+      "kind": "web_list",
+      "config": {
+        "url": "https://www.51cto.com/ai/",
+        "parseMode": "html",
+        "itemSelector": ".article-irl-ct",
+        "titleSelector": "a",
+        "detail": {
+          "maxFetches": 4
+        },
+        "linkSelector": "a",
+        "_aihot": {
+          "initialBackfillLimit": 4
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 120,
+      "tags": [
+        "媒体"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "htx-zhidx",
+      "name": "智东西",
+      "kind": "web_list",
+      "config": {
+        "url": "https://zhidx.com/",
+        "parseMode": "html",
+        "itemSelector": "a[href*=\"/p/\"][title]",
+        "titleSelector": "a",
+        "detail": {
+          "maxFetches": 4
+        },
+        "_aihot": {
+          "initialBackfillLimit": 4
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 120,
+      "tags": [
+        "媒体"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "htx-ollama",
+      "name": "Ollama Blog",
+      "kind": "web_list",
+      "config": {
+        "url": "https://ollama.com/blog",
+        "parseMode": "html",
+        "itemSelector": "section a[href^=\"/blog/\"]",
+        "titleSelector": "h2, h3",
+        "detail": {
+          "maxFetches": 4
+        },
+        "publishedAtSelector": "time",
+        "_aihot": {
+          "initialBackfillLimit": 4
+        }
+      },
+      "tier": "T1",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 120,
+      "tags": [
+        "官方"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "htx-kimi",
+      "name": "Kimi 研究博客",
+      "kind": "web_list",
+      "config": {
+        "url": "https://www.kimi.com/blog/",
+        "parseMode": "html",
+        "itemSelector": ".menu-card:has(.card-title)",
+        "linkSelector": "a[href]",
+        "titleSelector": ".card-title",
+        "publishedAtSelector": ".card-date",
+        "detail": {
+          "maxFetches": 4
+        },
+        "_aihot": {
+          "initialBackfillLimit": 4
+        }
+      },
+      "tier": "T1",
+      "owner_entity_id": "kimi",
+      "participation_mode": "editorial",
+      "interval_minutes": 120,
+      "tags": [
+        "官方"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "htx-claude-code",
+      "name": "Claude Code 发布日志",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://github.com/anthropics/claude-code/releases.atom",
+        "_aihot": {
+          "initialBackfillLimit": 4
+        }
+      },
+      "tier": "T1",
+      "owner_entity_id": "anthropic",
+      "participation_mode": "editorial",
+      "interval_minutes": 120,
+      "tags": [
+        "官方"
       ],
       "site_fulltext": false,
       "syndicate_fulltext": false

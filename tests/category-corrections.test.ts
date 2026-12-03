@@ -62,12 +62,12 @@ test("category corrections revise every standard report atomically without selec
     const c = saved!.content;
     assert.equal(c.leadItemId, articleId);
     if (r.kind === "daily") {
-      assert.deepEqual(c.sections, [{ key: "ai-products", label: "产品发布/更新", items: [entry] }]);
+      assert.deepEqual(c.sections, [{ key: "ai-products", label: "Agent 与开发工具", items: [entry] }]);
       assert.equal(c.metrics.modelsReleased, 0);
       assert.deepEqual(c.highlights, [articleId]);
       assert.equal(c.lead.title, "冻结头条");
     } else {
-      assert.deepEqual(c.themes, [{ key: "ai-products", heading: "产品发布/更新", summary: null, storyRefs: [entry] }]);
+      assert.deepEqual(c.themes, [{ key: "ai-products", heading: "Agent 与开发工具", summary: null, storyRefs: [entry] }]);
       assert.deepEqual(c.storyOrder, [articleId]);
       assert.equal(c.overview, "保留总述");
     }
@@ -91,7 +91,7 @@ test("a correction keeps the introduction of the section it moves into", async (
   const other = (n: number, title: string) => ({ itemId: `${articleId}-${n}`, title, summary: `${title}摘要` });
   const themes = [
     { heading: "模型发布/更新", summary: "本周模型导读", storyRefs: [moved, other(1, "模型甲"), other(2, "模型乙"), other(3, "模型丙")] },
-    { heading: "产品发布/更新", summary: "本周产品导读", storyRefs: [other(4, "产品甲"), other(5, "产品乙"), other(6, "产品丙")] },
+    { heading: "Agent 与开发工具", summary: "本周产品导读", storyRefs: [other(4, "产品甲"), other(5, "产品乙"), other(6, "产品丙")] },
   ];
   await sql`INSERT INTO reports (kind,key,window_start,window_end,content,generated_at)
     VALUES ('weekly','2097-W02',now(),now(),${sql.json({ headline: "冻结头条", leadItemId: articleId, storyOrder: [articleId], overview: "保留总述", themes, metrics: { totalStories: 7 } } as never)},now())`;
@@ -99,5 +99,5 @@ test("a correction keeps the introduction of the section it moves into", async (
   const [saved] = await sql`SELECT content FROM reports WHERE kind='weekly' AND key='2097-W02'`;
   const intros = Object.fromEntries((saved!.content.themes as Array<{ heading: string; summary: string | null }>).map(g => [g.heading, g.summary]));
   // The section it left may name it, so its introduction goes; the target's names only what is still there.
-  assert.deepEqual(intros, { "模型发布/更新": null, "产品发布/更新": "本周产品导读" });
+  assert.deepEqual(intros, { "模型发布/更新": null, "Agent 与开发工具": "本周产品导读" });
 });

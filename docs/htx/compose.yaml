@@ -1,0 +1,92 @@
+name: htx-pulse-local
+
+x-app: &app
+  image: ${HTX_IMAGE:-htx-pulse:local}
+  build:
+    context: ../..
+  restart: unless-stopped
+
+x-backend: &backend
+  <<: *app
+  env_file:
+    - ../../.env
+    - path: ${HTX_MODEL_ENV_FILE:-/Users/huangwanjia/.config/htx/aihot-llm.env}
+      required: false
+  environment: &backend-env
+    NODE_ENV: production
+    TZ: Asia/Shanghai
+    DATABASE_URL: postgres://htxpulse:${POSTGRES_PASSWORD:?initialize .env first}@db:5432/htxpulse
+    AIHOT_DATA_DIR: /data
+    API_BASE_URL: http://api:3001
+    COLLECT_ENABLED: ${HTX_COLLECT_ENABLED:-false}
+    MODEL_CALLS_ENABLED: ${HTX_MODEL_CALLS_ENABLED:-false}
+    FEISHU_CONTENT_PUSH_ENABLED: "false"
+    FEISHU_INTERNAL_ENABLED: "false"
+    DINGTALK_CONTENT_PUSH_ENABLED: "false"
+    INDEXNOW_SUBMIT_ENABLED: "false"
+    BAIDU_PUSH_ENABLED: "false"
+  volumes:
+    - data:/data
+  depends_on:
+    db:
+      condition: service_healthy
+
+services:
+  db:
+    image: postgres:17-alpine
+    mem_limit: 384m
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: htxpulse
+      POSTGRES_DB: htxpulse
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?initialize .env first}
+    volumes:
+      - db:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD-SHELL, pg_isready -U htxpulse -d htxpulse]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+  setup:
+    <<: *backend
+    mem_limit: 192m
+    restart: "no"
+    command: [sh, -c, "node scripts/migrate.ts && node scripts/seed.ts && node docs/htx/init-budget.ts"]
+  api:
+    <<: *backend
+    mem_limit: 256m
+    command: [node, apps/api/src/main.ts]
+    environment:
+      <<: *backend-env
+      API_HOST: 0.0.0.0
+      API_PORT: "3001"
+    depends_on:
+      setup:
+        condition: service_completed_successfully
+  worker:
+    <<: *backend
+    mem_limit: 384m
+    command: [node, apps/worker/src/main.ts]
+    stop_grace_period: 515s
+    depends_on:
+      setup:
+        condition: service_completed_successfully
+  web:
+    <<: *app
+    mem_limit: 256m
+    command: [node, apps/web/server.ts]
+    environment:
+      NODE_ENV: production
+      TZ: Asia/Shanghai
+      API_BASE_URL: http://api:3001
+      SITE_URL: ${SITE_URL:-http://localhost:3308}
+      WEB_HOST: 0.0.0.0
+      WEB_PORT: "3000"
+    ports:
+      - 127.0.0.1:${HTX_PORT:-3308}:3000
+    depends_on:
+      api:
+        condition: service_started
+volumes:
+  db: {}
+  data: {}

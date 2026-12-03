@@ -1,0 +1,150 @@
+{
+  "checkedAt": "2026-12-03",
+  "method": "curl --noproxy * -L -s -o /dev/null -m 12 -w http_code via SSH on Xunwu",
+  "checks": [
+    {
+      "id": "htx-openai-news",
+      "url": "https://openai.com/news/rss.xml",
+      "httpStatus": "200",
+      "exit": 0
+    },
+    {
+      "id": "htx-anthropic-news",
+      "url": "https://www.anthropic.com/news",
+      "httpStatus": "200",
+      "exit": 0
+    },
+    {
+      "id": "htx-anthropic-engineering",
+      "url": "https://www.anthropic.com/engineering",
+      "httpStatus": "200",
+      "exit": 0
+    },
+    {
+      "id": "htx-deepseek",
+      "url": "https://api-docs.deepseek.com/updates/",
+      "httpStatus": "200",
+      "exit": 0
+    },
+    {
+      "id": "htx-minimax",
+      "url": "https://www.minimax.io/blog",
+      "httpStatus": "200",
+      "exit": 0
+    },
+    {
+      "id": "htx-cursor",
+      "url": "https://cursor.com/changelog",
+      "httpStatus": "200",
+      "exit": 0
+    },
+    {
+      "id": "htx-langchain",
+      "url": "https://www.langchain.com/blog",
+      "httpStatus": "200",
+      "exit": 0
+    },
+    {
+      "id": "htx-llamaindex",
+      "url": "https://www.llamaindex.ai/blog",
+      "httpStatus": "200",
+      "exit": 0
+    },
+    {
+      "id": "htx-copilot",
+      "url": "https://github.blog/changelog/label/copilot/feed/",
+      "httpStatus": "200",
+      "exit": 0
+    },
+    {
+      "id": "htx-mcp",
+      "url": "https://blog.modelcontextprotocol.io/index.xml",
+      "httpStatus": "200",
+      "exit": 0
+    },
+    {
+      "id": "htx-hacker-news-ai",
+      "url": "https://hnrss.org/newest?q=AI+OR+LLM+OR+agent",
+      "httpStatus": "000",
+      "exit": 28
+    },
+    {
+      "id": "htx-google-research",
+      "url": "https://research.google/blog/rss/",
+      "httpStatus": "000",
+      "exit": 28
+    },
+    {
+      "id": "htx-microsoft-research",
+      "url": "https://www.microsoft.com/en-us/research/feed/",
+      "httpStatus": "200",
+      "exit": 0
+    },
+    {
+      "id": "htx-microsoft-agent",
+      "url": "https://devblogs.microsoft.com/semantic-kernel/feed/",
+      "httpStatus": "200",
+      "exit": 0
+    },
+    {
+      "id": "htx-nvidia",
+      "url": "https://blogs.nvidia.com/feed/",
+      "httpStatus": "200",
+      "exit": 0
+    },
+    {
+      "id": "htx-aws-ml",
+      "url": "https://aws.amazon.com/blogs/machine-learning/feed/",
+      "httpStatus": "200",
+      "exit": 0
+    },
+    {
+      "id": "htx-simon",
+      "url": "https://simonwillison.net/atom/everything/",
+      "httpStatus": "200",
+      "exit": 0
+    },
+    {
+      "id": "htx-decoder",
+      "url": "https://the-decoder.com/feed/",
+      "httpStatus": "200",
+      "exit": 0
+    },
+    {
+      "id": "htx-latent-space",
+      "url": "https://www.latent.space/feed",
+      "httpStatus": "200",
+      "exit": 0
+    },
+    {
+      "id": "htx-leiphone",
+      "url": "https://www.leiphone.com/feed",
+      "httpStatus": "",
+      "exit": 255
+    },
+    {
+      "id": "htx-51cto-ai",
+      "url": "https://www.51cto.com/ai/",
+      "httpStatus": "",
+      "exit": 255
+    },
+    {
+      "id": "htx-zhidx",
+      "url": "https://zhidx.com/",
+      "httpStatus": "",
+      "exit": 255
+    },
+    {
+      "id": "htx-ollama",
+      "url": "https://ollama.com/blog",
+      "httpStatus": "",
+      "exit": 255
+    },
+    {
+      "id": "htx-kimi",
+      "url": "https://www.kimi.com/blog/",
+      "httpStatus": "",
+      "exit": 255
+    }
+  ]
+}
